@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AuraLogix | Route Optimization</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-[#020617] text-slate-100">
+    <div class="flex h-screen w-full">
+        <aside class="w-20 flex flex-col items-center py-6 border-r border-slate-800 bg-slate-900/80">
+            <nav class="flex flex-col gap-8">
+                <a href="index.html" title="Dashboard"><i data-lucide="layout-grid" class="text-slate-500 hover:text-white transition"></i></a>
+                <a href="fleet.html" title="Fleet Status"><i data-lucide="truck" class="text-slate-500 hover:text-white transition"></i></a>
+                <a href="routes.html" title="Route Optimization"><i data-lucide="map-pin" class="text-blue-400"></i></a>
+                <a href="details.html" title="System Analytics"><i data-lucide="database" class="text-slate-500 hover:text-white transition"></i></a>
+            </nav>
+        </aside>
+
+        <main class="flex-1 p-8">
+            <header class="flex justify-between items-center mb-8">
+                <div>
+                    <h1 class="text-3xl font-bold">Route Optimization</h1>
+                    <p class="text-slate-400 text-sm mt-1">Gemini AI analyzes patterns to predict delays with 94% accuracy.</p>
+                </div>
+                <div id="connection-status" class="flex items-center gap-2 bg-slate-900 px-4 py-2 rounded-full border border-slate-800">
+                    <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+                    <span class="text-[10px] uppercase font-bold text-slate-400 tracking-widest">Neural Center Linked</span>
+                </div>
+            </header>
+
+            <div id="route-alert-box" class="glass p-6 rounded-3xl border border-red-500/20 bg-red-500/5 mb-6 transition-all duration-500">
+                <div class="flex items-center gap-4 mb-4">
+                    <div class="p-3 bg-red-500/20 rounded-xl text-red-500">
+                        <i data-lucide="alert-triangle" class="animate-bounce"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-red-400">Bottleneck Detected: Port Sector 4</h4>
+                        <p class="text-xs text-slate-400">Truck Alpha-1 affected. Estimated delay: <b>45 minutes</b></p>
+                    </div>
+                </div>
+                
+                <button 
+                    id="reroute-btn"
+                    onclick="applyAIReroute('Alpha-1')" 
+                    class="w-full bg-red-600 hover:bg-red-500 active:scale-95 py-3 rounded-xl text-sm font-bold transition-all shadow-lg shadow-red-900/20 flex items-center justify-center gap-2">
+                    <i data-lucide="zap" class="w-4 h-4"></i> Apply AI Recommended Reroute
+                </button>
+            </div>
+
+            <div id="empty-state" class="hidden flex flex-col items-center justify-center py-20 opacity-40">
+                <i data-lucide="check-circle-2" class="w-12 h-12 mb-4 text-green-400"></i>
+                <p class="text-sm">No active bottlenecks detected. Fleet is optimized.</p>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_KEY_HERE&libraries=marker"></script>
+    <script src="script.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+</html>

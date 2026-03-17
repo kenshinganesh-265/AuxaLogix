@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AuraLogix | Empty Miles</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-[#020617] text-slate-100">
+    <div class="flex h-screen w-full">
+        <aside class="w-20 flex flex-col items-center py-6 border-r border-slate-800 bg-slate-900/80">
+            <nav class="flex flex-col gap-8">
+                <a href="index.html"><i data-lucide="arrow-left" class="text-slate-400 hover:text-white"></i></a>
+                <a href="utilization.html"><i data-lucide="bar-chart-3" class="text-slate-400 hover:text-blue-400"></i></a>
+                <a href="empty-miles.html"><i data-lucide="route" class="text-blue-400"></i></a>
+            </nav>
+        </aside>
+
+        <main class="flex-1 p-8 overflow-y-auto">
+            <div class="flex justify-between items-center mb-10">
+                <div>
+                    <h1 class="text-3xl font-bold italic uppercase tracking-tighter text-white">
+                        Empty <span class="text-blue-500">Miles</span>
+                    </h1>
+                    <p class="text-slate-500 text-sm mt-1">Deadhead reduction and route profitability.</p>
+                </div>
+                <div class="bg-blue-500/10 border border-blue-500/20 px-6 py-4 rounded-2xl">
+                    <p class="text-xs text-blue-400 font-bold uppercase tracking-widest">Efficiency Status</p>
+                    <p class="text-3xl font-black text-white">&lt; 2%</p>
+                </div>
+            </div>
+
+            <div class="bg-gradient-to-br from-slate-900 to-slate-950 border border-slate-800 p-8 rounded-3xl mb-8">
+                <div class="flex justify-between items-start mb-8">
+                    <div>
+                        <h3 class="text-xl font-bold mb-2">Cost Avoidance</h3>
+                        <p class="text-slate-400 text-sm">Revenue lost to non-productive mileage.</p>
+                    </div>
+                    <i data-lucide="trending-down" class="text-emerald-400"></i>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                    <div class="border-l-2 border-blue-500 pl-6">
+                        <p class="text-slate-500 text-xs font-bold uppercase">This Month</p>
+                        <p class="text-4xl font-mono mt-2">$12,400</p>
+                    </div>
+                    <div class="border-l-2 border-slate-800 pl-6">
+                        <p class="text-slate-500 text-xs font-bold uppercase">Estimated Waste</p>
+                        <p class="text-4xl font-mono mt-2 text-slate-600">$420</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-blue-600/5 border border-blue-500/20 p-4 rounded-xl flex items-center gap-4">
+                <i data-lucide="info" class="text-blue-400"></i>
+                <p class="text-sm text-slate-400 font-medium">
+                    Your fleet is currently <span class="text-white">8.4% more efficient</span> than the regional logistics average.
+                </p>
+            </div>
+        </main>
+    </div>
+    <script>lucide.createIcons();</script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AuraLogix | 3D Live Simulation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { margin: 0; background-color: #020617; overflow: hidden; font-family: sans-serif; }
+        canvas { display: block; }
+        .hud-overlay { pointer-events: none; }
+    </style>
+</head>
+<body>
+    <div class="hud-overlay absolute inset-0 z-10 p-10 flex flex-col justify-between">
+        <div class="flex justify-between items-start">
+            <div class="bg-slate-900/80 border border-blue-500/30 p-4 rounded-2xl backdrop-blur-md">
+                <h1 class="text-blue-500 font-black italic uppercase text-xl">Aura<span class="text-white">Logix</span></h1>
+                <p class="text-[10px] text-blue-400 tracking-[0.3em]">AI COMMAND: ACTIVE</p>
+            </div>
+            
+            <div class="bg-emerald-500/10 border border-emerald-500/50 px-6 py-2 rounded-xl">
+                <p class="text-emerald-400 font-mono font-bold animate-pulse">STATUS: HEALTHY</p>
+            </div>
+        </div>
+
+        <div class="flex gap-6">
+            <div class="bg-slate-900/60 border-l-4 border-blue-500 p-4 rounded-r-xl">
+                <p class="text-slate-400 text-[10px] uppercase font-bold">Asset Utilization</p>
+                <p class="text-2xl font-bold text-white">98.2%</p>
+            </div>
+            <div class="bg-slate-900/60 border-l-4 border-emerald-500 p-4 rounded-r-xl">
+                <p class="text-slate-400 text-[10px] uppercase font-bold">Empty Miles</p>
+                <p class="text-2xl font-bold text-emerald-400">&lt; 2%</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        document.body.appendChild(renderer.domElement);
+
+        // LIGHTING (Crucial: This is why it was blank before!)
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+        scene.add(ambientLight);
+        const pointLight = new THREE.PointLight(0x40a9ff, 1);
+        pointLight.position.set(50, 50, 50);
+        scene.add(pointLight);
+
+        // THE GLOBE (The blue arc from your sketch)
+        const globeGeo = new THREE.SphereGeometry(40, 64, 64);
+        const globeMat = new THREE.MeshPhongMaterial({ 
+            color: 0x0f172a, 
+            emissive: 0x1e293b,
+            wireframe: true 
+        });
+        const globe = new THREE.Mesh(globeGeo, globeMat);
+        globe.position.y = -45; // Move it down to create the "Arc" look
+        scene.add(globe);
+
+        // THE TRUCK (Represented as a high-tech box for now)
+        const truckGeo = new THREE.BoxGeometry(2, 1, 4);
+        const truckMat = new THREE.MeshPhongMaterial({ color: 0x3b82f6 });
+        const truck = new THREE.Mesh(truckGeo, truckMat);
+        scene.add(truck);
+
+        camera.position.z = 30;
+        camera.position.y = 5;
+
+        // Animation Loop
+        let angle = 0;
+        function animate() {
+            requestAnimationFrame(animate);
+
+            // Make the truck drive in a circle on top of the globe
+            angle += 0.01;
+            truck.position.x = Math.cos(angle) * 35;
+            truck.position.z = Math.sin(angle) * 35;
+            truck.position.y = -5; // Adjusting to stay on the globe's surface
+            truck.rotation.y = -angle; // Makes the truck face the direction it's driving
+
+            globe.rotation.y += 0.002; // Rotate the globe slowly
+
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        // Handle Resize
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+</body>
+</html>
