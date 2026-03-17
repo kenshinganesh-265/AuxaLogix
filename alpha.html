@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraLogix | Truck Alpha-1 Telemetry</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <style>
+        .glass { background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.1); }
+        .status-pulse { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .5; } }
+        /* Custom Leaflet Marker Styling */
+        .custom-div-icon { background: none; border: none; }
+    </style>
+</head>
+<body class="bg-[#020617] text-slate-100 overflow-hidden font-sans">
+
+    <div class="flex h-screen w-full relative">
+        <aside class="w-20 flex flex-col items-center py-6 border-r border-slate-800 bg-slate-900/80 h-full">
+            <div class="mb-10 text-blue-500"><i data-lucide="sparkles" class="w-8 h-8"></i></div>
+            <nav class="flex flex-col gap-8 text-slate-500">
+                <a href="index.html" title="Dashboard"><i data-lucide="layout-grid" class="hover:text-blue-400 cursor-pointer transition-colors"></i></a>
+                <a href="fleet.html" title="Fleet tracking"><i data-lucide="truck" class="text-blue-400 cursor-pointer"></i></a>
+                <a href="routes.html" title="Route Optimization"><i data-lucide="map-pin" class="hover:text-blue-400 cursor-pointer transition-colors"></i></a>
+            </nav>
+        </aside>
+
+        <main class="flex-1 flex flex-col p-8 gap-6 overflow-y-auto">
+            <header class="flex justify-between items-center">
+                <div>
+                    <div class="flex items-center gap-3">
+                        <h1 class="text-3xl font-black uppercase italic tracking-tighter">Truck <span class="text-blue-500">Alpha-1</span></h1>
+                        <span class="bg-green-500/20 text-green-400 text-[10px] px-3 py-1 rounded-full uppercase font-bold border border-green-500/30 status-pulse">Live Tracking</span>
+                    </div>
+                    <p class="text-slate-400 text-xs mt-1">Asset ID: AL-9942 | Model: EV-Semi Gen 3</p>
+                </div>
+                <a href="fleet.html" class="text-slate-400 hover:text-white flex items-center gap-2 text-sm transition">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Fleet
+                </a>
+            </header>
+
+            <div class="grid grid-cols-12 gap-6">
+                <div class="col-span-8 flex flex-col gap-6">
+                    <div class="grid grid-cols-3 gap-4">
+                        <div class="glass p-5 rounded-2xl">
+                            <p class="text-slate-500 text-[10px] uppercase font-bold tracking-widest">Current Load</p>
+                            <h2 class="text-2xl font-bold mt-1 text-white">96% <span class="text-xs text-slate-500 font-normal">Capacity</span></h2>
+                        </div>
+                        <div class="glass p-5 rounded-2xl">
+                            <p class="text-slate-500 text-[10px] uppercase font-bold tracking-widest">Fuel/Energy</p>
+                            <h2 class="text-2xl font-bold text-blue-400 mt-1">74%</h2>
+                        </div>
+                        <div class="glass p-5 rounded-2xl">
+                            <p class="text-slate-500 text-[10px] uppercase font-bold tracking-widest">Next Service</p>
+                            <h2 class="text-2xl font-bold text-yellow-500 mt-1">1,240 <span class="text-xs font-normal text-slate-400">km</span></h2>
+                        </div>
+                    </div>
+
+                    <div class="h-80 glass rounded-3xl overflow-hidden relative border border-white/5">
+                        <div id="map" class="w-full h-full bg-slate-900"></div>
+                        <div class="absolute top-4 left-4 z-[1000] bg-slate-900/90 p-3 rounded-xl border border-blue-500/30 text-[10px]">
+                            <p class="text-blue-400 font-bold uppercase mb-1">Current Destination</p>
+                            <p class="font-mono text-white">Port Sector 4, Terminal C</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="glass p-6 rounded-3xl border border-blue-500/20">
+                            <h3 class="text-blue-400 font-bold text-xs mb-4 uppercase tracking-widest flex items-center gap-2">
+                                <i data-lucide="map-pinned" class="w-4 h-4"></i> Mission Path Info
+                            </h3>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center border-b border-slate-800 pb-2">
+                                    <span class="text-slate-400 text-[10px]">Entry Point</span>
+                                    <span class="text-white text-[10px] font-mono">Singapore West Gate</span>
+                                </div>
+                                <div class="flex justify-between items-center border-b border-slate-800 pb-2">
+                                    <span class="text-slate-400 text-[10px]">Exit Point</span>
+                                    <span class="text-white text-[10px] font-mono">Terminal Exit A4</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass p-6 rounded-3xl border border-green-500/20 bg-green-500/5">
+                            <h3 class="text-green-400 font-bold text-xs mb-4 uppercase tracking-widest flex items-center gap-2">
+                                <i data-lucide="leaf" class="w-4 h-4"></i> Eco Metrics
+                            </h3>
+                            <div class="grid grid-cols-2 gap-2">
+                                <div>
+                                    <p class="text-[9px] text-slate-500 uppercase">Fuel Saved</p>
+                                    <p class="text-lg font-bold text-white">14.2 L</p>
+                                </div>
+                                <div>
+                                    <p class="text-[9px] text-slate-500 uppercase">CO₂ Saved</p>
+                                    <p class="text-lg font-bold text-green-400">38.1 kg</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-span-4 flex flex-col gap-6">
+                    <div class="glass p-6 rounded-3xl border border-blue-500/20">
+                        <h3 class="text-sm font-bold text-blue-400 flex items-center gap-2 mb-4">
+                            <i data-lucide="cpu" class="w-4 h-4"></i> Gemini AI Reasoning
+                        </h3>
+                        <div class="space-y-4 text-xs text-slate-300 leading-relaxed">
+                            <p class="bg-blue-500/10 p-3 rounded-lg border border-blue-500/20">
+                                "Rerouting Alpha-1 via Highway 102 saved **4.2kg of CO2** and avoided a 45-minute congestion bottleneck."
+                            </p>
+                            <ul class="space-y-2 list-none">
+                                <li class="flex items-center gap-2">
+                                    <i data-lucide="check-circle" class="text-green-500 w-3 h-3"></i> Optimized Speed: 82 km/h
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i data-lucide="check-circle" class="text-green-500 w-3 h-3"></i> Braking Efficiency: 94%
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="glass p-6 rounded-3xl border border-white/5 flex-1">
+                        <h3 class="text-sm font-bold text-slate-400 flex items-center gap-2 mb-4">
+                            <i data-lucide="history" class="w-4 h-4"></i> Trip History
+                        </h3>
+                        <div class="space-y-4">
+                            <div class="border-l-2 border-blue-500 pl-4 py-1">
+                                <p class="text-xs font-bold text-white">Logistics Hub B</p>
+                                <p class="text-[10px] text-slate-500">Departure: 08:00 AM</p>
+                            </div>
+                            <div class="border-l-2 border-slate-700 pl-4 py-1">
+                                <p class="text-xs font-bold text-slate-400">Rest Stop 12</p>
+                                <p class="text-[10px] text-slate-500">Duration: 15 mins</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
